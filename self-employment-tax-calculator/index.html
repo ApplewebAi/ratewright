@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-Employment Tax Calculator (2026) — Social Security &amp; Medicare</title>
+<meta name="description" content="Calculate your self-employment tax for 2026: 15.3% Social Security and Medicare on 92.35% of net earnings, with the $184,500 wage base, W-2 wages and the deductible half.">
+<link rel="canonical" href="https://applewebai.github.io/ratewright/self-employment-tax-calculator/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0f766e">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ratewright">
+<meta property="og:title" content="Self-Employment Tax Calculator (2026) — Social Security &amp; Medicare">
+<meta property="og:description" content="Calculate your self-employment tax for 2026: 15.3% Social Security and Medicare on 92.35% of net earnings, with the $184,500 wage base, W-2 wages and the deductible half.">
+<meta property="og:url" content="https://applewebai.github.io/ratewright/self-employment-tax-calculator/">
+<meta property="og:image" content="https://applewebai.github.io/ratewright/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<!-- ═══ ADSENSE HEAD SLOT — intentionally empty. Do not paste ad code here; use assets/config.js. ═══ -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Self-employment tax calculator","url":"https://applewebai.github.io/ratewright/self-employment-tax-calculator/","description":"Calculate your self-employment tax for 2026: 15.3% Social Security and Medicare on 92.35% of net earnings, with the $184,500 wage base, W-2 wages and the deductible half.","applicationCategory":"FinanceApplication","operatingSystem":"Any (runs in the browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Ratewright","url":"https://applewebai.github.io/ratewright/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the self-employment tax rate for 2026?","acceptedAnswer":{"@type":"Answer","text":"The rate is 15.3%: 12.4% for Social Security and 2.9% for Medicare. The Social Security part applies to the first $184,500 of combined wages and net self-employment earnings in 2026. An extra 0.9% Medicare tax applies above $200,000 for single filers ($250,000 married filing jointly)."}},{"@type":"Question","name":"Why is self-employment tax calculated on 92.35% of profit?","acceptedAnswer":{"@type":"Answer","text":"Employees don't pay Social Security and Medicare tax on the employer's half of those taxes. Multiplying your profit by 92.35% (100% minus 7.65%) gives self-employed people the same treatment."}},{"@type":"Question","name":"Do I have to pay self-employment tax if I made less than $400?","acceptedAnswer":{"@type":"Answer","text":"Generally no. You owe self-employment tax and must file Schedule SE when your net earnings from self-employment are $400 or more."}},{"@type":"Question","name":"Is self-employment tax deductible?","acceptedAnswer":{"@type":"Answer","text":"Half of it is. You deduct the employer-equivalent half when figuring your adjusted gross income, which lowers your income tax. It does not reduce the self-employment tax itself."}},{"@type":"Question","name":"Does having a W-2 job change my self-employment tax?","acceptedAnswer":{"@type":"Answer","text":"It can. Your W-2 wages count toward the Social Security wage base first, so if your combined wages and self-employment earnings exceed the base, less of your self-employment income is subject to the 12.4% Social Security part."}},{"@type":"Question","name":"Is self-employment tax the same as income tax?","acceptedAnswer":{"@type":"Answer","text":"No. Self-employment tax covers Social Security and Medicare only. You also owe federal income tax, and possibly state income tax, on your profit."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://applewebai.github.io/ratewright/"},{"@type":"ListItem","position":2,"name":"Self-employment tax calculator","item":"https://applewebai.github.io/ratewright/self-employment-tax-calculator/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="../"><span class="brand-mark">R</span>Ratewright</a>
+  <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Tools ▾</button>
+  <nav class="nav" id="nav" aria-label="Tools"><a href="../freelance-hourly-rate-calculator/">Hourly rate</a><a href="../quarterly-estimated-tax-calculator/">Quarterly tax</a><a href="../free-invoice-generator/">Invoice generator</a><a href="../late-fee-calculator/">Late fees</a><a href="../self-employment-tax-calculator/" aria-current="page">SE tax</a><a href="../profit-margin-markup-calculator/">Margin & markup</a></nav>
+</div></header>
+<main id="main">
+
+<div class="wrap">
+  <div class="page-head"><div class="crumbs"><a href="../">Home</a> › Self-employment tax calculator</div><h1>Self-employment tax calculator</h1><p class="lede">Calculate the Social Security and Medicare tax you owe on freelance and 1099 income, the deductible half, and the additional Medicare tax.</p></div>
+  
+<div class="calc">
+  <form class="panel" id="se-form" onsubmit="return false">
+    <h2>Your numbers</h2>
+    
+<div class="field"><label for="se-profit">Net self-employment profit</label>
+<div class="affix has-pre"><span class="pre">$</span><input type="number" inputmode="decimal" id="se-profit" value="60000" min="0" step="any" ></div><div class="hint">Business income minus business expenses for the year (Schedule C).</div></div>
+    
+<div class="field"><label for="se-wages">W-2 wages subject to Social Security</label>
+<div class="affix has-pre"><span class="pre">$</span><input type="number" inputmode="decimal" id="se-wages" value="0" min="0" step="any" ></div><div class="hint">Only matters if you also have a job. Reduces how much SE income is hit by the 12.4% part.</div></div>
+    <div class="row2">
+      <div class="field"><label for="se-status">Filing status</label><select id="se-status"><option value="single">Single</option><option value="mfj">Married filing jointly</option><option value="mfs">Married filing separately</option><option value="hoh">Head of household</option></select><div class="hint">Used for the 0.9% additional Medicare tax only.</div></div>
+      
+<div class="field"><label for="se-wagebase">Social Security wage base</label>
+<div class="affix has-pre"><span class="pre">$</span><input type="number" inputmode="decimal" id="se-wagebase" value="184500" min="0" step="any" ></div><div class="hint">2026 figure per the IRS. Editable.</div></div>
+    </div>
+  </form>
+  <div class="panel results" aria-live="polite">
+    <div class="big-label">Self-employment tax</div>
+    <div class="big" id="se-out-total">—</div>
+    <div class="kpis">
+      <div class="kpi"><div class="k">Deductible half</div><div class="v" id="se-out-half">—</div></div>
+      <div class="kpi"><div class="k">Share of profit</div><div class="v" id="se-out-eff">—</div></div>
+    </div>
+    <table class="breakdown">
+      <tr><td>Net earnings (profit × 92.35%)</td><td id="se-out-earn"></td></tr>
+      <tr><td>Social Security (12.4%)</td><td id="se-out-ss"></td></tr>
+      <tr><td>Medicare (2.9%)</td><td id="se-out-med"></td></tr>
+      <tr class="total"><td>Self-employment tax</td><td id="se-out-total2"></td></tr>
+    </table>
+    <p class="muted">Additional Medicare tax (0.9%, reported on Form 8959): <strong id="se-out-addl"></strong></p>
+    <p class="muted" id="se-out-cap"></p><p class="muted" id="se-out-min"></p>
+    <div class="note"><strong>Estimate only.</strong> This tool does math on the numbers you enter. It is not tax, legal or financial advice. Check official IRS guidance or a qualified tax professional before you pay or file.</div>
+  </div>
+</div>
+  
+<!-- ═══ AD SLOT "self-employment-tax-calculator-below-tool" — Google AdSense placeholder. No ad code yet.
+     Reserved box is hidden until ADSENSE_ENABLED + ADSENSE_CLIENT are set in assets/config.js. ═══ -->
+<div class="ad-slot" data-monetize="ad" data-slot="self-employment-tax-calculator-below-tool" hidden>Advertisement</div>
+  <div class="article">
+    <article class="prose">
+      
+<h2>What self-employment tax is</h2>
+<p>Self-employment (SE) tax is the Social Security and Medicare tax for people who work for themselves. Employees split these taxes with their employer. When you're self-employed you pay both halves, which is why the rate is <strong>15.3%</strong>: 12.4% for Social Security and 2.9% for Medicare. It is in addition to regular income tax.</p>
+<h2>How it is calculated</h2>
+<div class="formula">Net earnings = net profit × 92.35%<br>Social Security = 12.4% × min(net earnings, wage base − W-2 wages)<br>Medicare = 2.9% × net earnings<br>SE tax = Social Security + Medicare</div>
+<p>The 92.35% step mirrors how employees are taxed: an employee's wages don't include the employer's half of the tax, so the IRS lets you exclude the equivalent (7.65%) before applying the rate.</p>
+<h3>The Social Security wage base</h3>
+<p>The 12.4% Social Security part only applies up to a yearly limit: <strong>$184,500 for 2026</strong>. Wages from a job count toward that limit first. Medicare has no limit.</p>
+<h3>Additional Medicare tax</h3>
+<p>An extra 0.9% Medicare tax applies to self-employment income above $200,000 (single, head of household), $250,000 (married filing jointly) or $125,000 (married filing separately), with wages counted first. It is reported separately on Form 8959 and is not part of the deductible half.</p>
+<h3>The deduction for half of SE tax</h3>
+<p>You can deduct half of your SE tax when figuring adjusted gross income. That lowers your <em>income</em> tax, but not the SE tax itself.</p>
+<h3>Who has to pay it</h3>
+<p>You generally owe SE tax and must file Schedule SE if your net earnings from self-employment are $400 or more. Age doesn't matter: it applies even if you already receive Social Security or Medicare.</p>
+<p>To see SE tax alongside income tax and turn it into quarterly payments, use the <a href="../quarterly-estimated-tax-calculator/">quarterly estimated tax calculator</a>.</p>
+      
+<!-- ═══ AD SLOT "self-employment-tax-calculator-in-article" — Google AdSense placeholder. No ad code yet.
+     Reserved box is hidden until ADSENSE_ENABLED + ADSENSE_CLIENT are set in assets/config.js. ═══ -->
+<div class="ad-slot" data-monetize="ad" data-slot="self-employment-tax-calculator-in-article" hidden>Advertisement</div>
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq"><details><summary>What is the self-employment tax rate for 2026?</summary><p>The rate is 15.3%: 12.4% for Social Security and 2.9% for Medicare. The Social Security part applies to the first $184,500 of combined wages and net self-employment earnings in 2026. An extra 0.9% Medicare tax applies above $200,000 for single filers ($250,000 married filing jointly).</p></details><details><summary>Why is self-employment tax calculated on 92.35% of profit?</summary><p>Employees don't pay Social Security and Medicare tax on the employer's half of those taxes. Multiplying your profit by 92.35% (100% minus 7.65%) gives self-employed people the same treatment.</p></details><details><summary>Do I have to pay self-employment tax if I made less than $400?</summary><p>Generally no. You owe self-employment tax and must file Schedule SE when your net earnings from self-employment are $400 or more.</p></details><details><summary>Is self-employment tax deductible?</summary><p>Half of it is. You deduct the employer-equivalent half when figuring your adjusted gross income, which lowers your income tax. It does not reduce the self-employment tax itself.</p></details><details><summary>Does having a W-2 job change my self-employment tax?</summary><p>It can. Your W-2 wages count toward the Social Security wage base first, so if your combined wages and self-employment earnings exceed the base, less of your self-employment income is subject to the 12.4% Social Security part.</p></details><details><summary>Is self-employment tax the same as income tax?</summary><p>No. Self-employment tax covers Social Security and Medicare only. You also owe federal income tax, and possibly state income tax, on your profit.</p></details></div>
+      <h2>Sources</h2><ul class="sources"><li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes" rel="noopener" target="_blank">IRS: Self-employment tax (Social Security and Medicare taxes)</a></li><li><a href="https://www.irs.gov/taxtopics/tc554" rel="noopener" target="_blank">IRS Tax Topic 554: Self-employment tax</a></li><li><a href="https://www.irs.gov/forms-pubs/about-schedule-se-form-1040" rel="noopener" target="_blank">IRS: About Schedule SE (Form 1040)</a></li><li><a href="https://www.irs.gov/taxtopics/tc560" rel="noopener" target="_blank">IRS Tax Topic 560: Additional Medicare Tax</a></li></ul>
+       <p class="muted">Figures checked against the sources above on 2026-12-14. Tax rules change; always confirm with the IRS.</p>
+    </article>
+    <aside class="side">
+      
+<!-- ═══ UPSELL: "Pro invoice templates" → Gumroad. Link comes from GUMROAD_URL in assets/config.js (TODO). ═══ -->
+<div class="upsell" data-monetize="upsell" hidden>
+  <h3>Pro invoice templates</h3>
+  <p>A pack of polished, editable invoice, quote and receipt templates for Word, Google Docs and Excel/Sheets. Pay once, use forever.</p>
+  <a class="btn small" href="https://gumroad.com/l/TODO" rel="noopener" target="_blank">Get the template pack →</a>
+</div>
+      
+<!-- ═══ AFFILIATE RECOMMENDATIONS — placeholder entries live in assets/config.js (AFFILIATES, all TODO).
+     Hidden from visitors until at least one real affiliate link is filled in. ═══ -->
+<div class="side-card affiliates" data-monetize="affiliates" hidden>
+  <h3>Tools we recommend</h3>
+  <div class="aff-list"></div>
+  <p class="disclosure">Some of these are affiliate links: we may earn a commission at no extra cost to you.</p>
+</div>
+      <div class="side-card"><h3>More free tools</h3><ul><li><a href="../freelance-hourly-rate-calculator/">Freelance hourly rate calculator</a></li><li><a href="../quarterly-estimated-tax-calculator/">Quarterly estimated tax calculator</a></li><li><a href="../free-invoice-generator/">Free invoice generator</a></li><li><a href="../late-fee-calculator/">Late fee &amp; interest calculator</a></li><li><a href="../profit-margin-markup-calculator/">Profit margin &amp; markup calculator</a></li></ul></div>
+      
+<!-- ═══ AD SLOT "self-employment-tax-calculator-sidebar" — Google AdSense placeholder. No ad code yet.
+     Reserved box is hidden until ADSENSE_ENABLED + ADSENSE_CLIENT are set in assets/config.js. ═══ -->
+<div class="ad-slot tall" data-monetize="ad" data-slot="self-employment-tax-calculator-sidebar" hidden>Advertisement</div>
+    </aside>
+  </div>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap cols">
+  <div>
+    <a class="brand" href="../"><span class="brand-mark">R</span>Ratewright</a>
+    <p class="disclaimer">Free tools that run in your browser. Results are estimates for planning only and are not tax, legal or financial advice. Nothing you type is sent to a server.</p>
+  </div>
+  <ul><li><a href="../freelance-hourly-rate-calculator/">Freelance hourly rate calculator</a></li><li><a href="../quarterly-estimated-tax-calculator/">Quarterly estimated tax calculator</a></li><li><a href="../free-invoice-generator/">Free invoice generator</a></li><li><a href="../late-fee-calculator/">Late fee & interest calculator</a></li><li><a href="../self-employment-tax-calculator/">Self-employment tax calculator</a></li><li><a href="../profit-margin-markup-calculator/">Profit margin & markup calculator</a></li>
+    <li><a href="../about/">About</a></li><li><a href="../privacy/">Privacy</a></li></ul>
+</div><div class="wrap"><p class="muted" style="margin-top:18px">© 2026 Ratewright</p></div></footer>
+<script src="../assets/config.js"></script>
+<script src="../assets/app.js"></script>
+
+<script src="../assets/tools/setax.js"></script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quarterly Estimated Tax Calculator for Self-Employed (2026)</title>
+<meta name="description" content="Estimate your 2026 quarterly estimated tax payments as a freelancer or 1099 contractor: federal income tax plus self-employment tax, with safe-harbor and due dates.">
+<link rel="canonical" href="https://applewebai.github.io/ratewright/quarterly-estimated-tax-calculator/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0f766e">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ratewright">
+<meta property="og:title" content="Quarterly Estimated Tax Calculator for Self-Employed (2026)">
+<meta property="og:description" content="Estimate your 2026 quarterly estimated tax payments as a freelancer or 1099 contractor: federal income tax plus self-employment tax, with safe-harbor and due dates.">
+<meta property="og:url" content="https://applewebai.github.io/ratewright/quarterly-estimated-tax-calculator/">
+<meta property="og:image" content="https://applewebai.github.io/ratewright/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<!-- ═══ ADSENSE HEAD SLOT — intentionally empty. Do not paste ad code here; use assets/config.js. ═══ -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Quarterly estimated tax calculator","url":"https://applewebai.github.io/ratewright/quarterly-estimated-tax-calculator/","description":"Estimate your 2026 quarterly estimated tax payments as a freelancer or 1099 contractor: federal income tax plus self-employment tax, with safe-harbor and due dates.","applicationCategory":"FinanceApplication","operatingSystem":"Any (runs in the browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Ratewright","url":"https://applewebai.github.io/ratewright/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Who has to pay quarterly estimated taxes?","acceptedAnswer":{"@type":"Answer","text":"Generally, anyone who expects to owe at least $1,000 in federal tax for the year after subtracting withholding and refundable credits. That includes most freelancers, 1099 contractors, gig workers and sole proprietors with a profit."}},{"@type":"Question","name":"When are 2026 quarterly estimated taxes due?","acceptedAnswer":{"@type":"Answer","text":"For tax year 2026 the four payments are due April 15, 2026, June 15, 2026, September 15, 2026 and January 15, 2027. When a due date falls on a weekend or legal holiday, it moves to the next business day."}},{"@type":"Question","name":"How much should I pay each quarter?","acceptedAnswer":{"@type":"Answer","text":"A common approach is to estimate your total federal tax for the year, including self-employment tax, subtract any withholding, and divide by four. Paying at least the safe-harbor amount (the smaller of 90% of this year's tax or 100% of last year's, 110% if your AGI was over $150,000) generally avoids the underpayment penalty."}},{"@type":"Question","name":"Does this include self-employment tax?","acceptedAnswer":{"@type":"Answer","text":"Yes. The estimate includes self-employment tax (Social Security and Medicare) and the additional 0.9% Medicare tax, plus federal income tax. State tax is shown separately as a rough figure based on the rate you enter."}},{"@type":"Question","name":"What happens if I don't pay estimated taxes?","acceptedAnswer":{"@type":"Answer","text":"The IRS can charge an underpayment penalty, which works like interest on the amount you should have paid for each quarter. You still owe the tax itself when you file your return."}},{"@type":"Question","name":"Are the 2026 tax brackets in this calculator up to date?","acceptedAnswer":{"@type":"Answer","text":"They are pre-filled from IRS Revenue Procedure 2025-32, which sets the 2026 brackets and standard deduction, and the Social Security wage base comes from the IRS self-employment tax page. All of them are editable, so you can update them if the law changes."}},{"@type":"Question","name":"Is this tax advice?","acceptedAnswer":{"@type":"Answer","text":"No. It's an estimate based on the numbers you enter and simplified rules. For decisions about your own taxes, use official IRS guidance or talk to a tax professional."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://applewebai.github.io/ratewright/"},{"@type":"ListItem","position":2,"name":"Quarterly estimated tax calculator","item":"https://applewebai.github.io/ratewright/quarterly-estimated-tax-calculator/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="../"><span class="brand-mark">R</span>Ratewright</a>
+  <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Tools ▾</button>
+  <nav class="nav" id="nav" aria-label="Tools"><a href="../freelance-hourly-rate-calculator/">Hourly rate</a><a href="../quarterly-estimated-tax-calculator/" aria-current="page">Quarterly tax</a><a href="../free-invoice-generator/">Invoice generator</a><a href="../late-fee-calculator/">Late fees</a><a href="../self-employment-tax-calculator/">SE tax</a><a href="../profit-margin-markup-calculator/">Margin & markup</a></nav>
+</div></header>
+<main id="main">
+
+<div class="wrap">
+  <div class="page-head"><div class="crumbs"><a href="../">Home</a> › Quarterly estimated tax calculator</div><h1>Quarterly estimated tax calculator</h1><p class="lede">Estimate how much to send the IRS each quarter as a freelancer, contractor or sole proprietor, including self-employment tax. Every tax figure is editable.</p></div>
+  
+<div class="calc">
+  <form class="panel" id="qt-form" onsubmit="return false">
+    <h2>Your expected 2026 numbers</h2>
+    <div class="field"><label for="qt-status">Filing status</label>
+      <select id="qt-status"><option value="single">Single</option><option value="mfj">Married filing jointly</option><option value="hoh">Head of household</option></select></div>
+    
+<div class="field"><label for="qt-profit">Net self-employment profit for the year</label>
+<div class="affix has-pre"><span class="pre">$</span><input type="number" inputmode="decimal" id="qt-profit" value="85000" min="0" step="any" ></div><div class="hint">Business income minus business expenses (Schedule C line 31).</div></div>
+    <div class="row2">
+      
+<div class="field"><label for="qt-other">W-2 wages / other income</label>
+<div class="affix has-pre"><span class="pre">$</span><input type="number" inputmode="decimal" id="qt-other" value="0" min="0" step="any" ></div><div class="hint">Wages from a job, plus your spouse's if filing jointly.</div></div>
+      
+<div class="field"><label for="qt-withheld">Federal tax already withheld</label>
+<div class="affix has-pre"><span class="pre">$</span><input type="number" inputmode="decimal" id="qt-withheld" value="0" min="0" step="any" ></div><div class="hint">From paychecks on that other income.</div></div>
+    </div>
+    <div class="row2">
+      
+<div class="field"><label for="qt-itemized">Itemized deductions (if any)</label>
+<div class="affix has-pre"><span class="pre">$</span><input type="number" inputmode="decimal" id="qt-itemized" value="0" min="0" step="any" ></div><div class="hint">Leave at 0 to use the standard deduction.</div></div>
+      
+<div class="field"><label for="qt-state">Your state income tax rate</label>
+<div class="affix has-suf"><input type="number" inputmode="decimal" id="qt-state" value="0" min="0" step="any" ><span class="suf">%</span></div><div class="hint">Optional. A rough flat rate for planning.</div></div>
+    </div>
+    <h2 style="margin-top:10px">Safe harbor (optional)</h2>
+    
+<div class="field"><label for="qt-prior">Your total tax for last year</label>
+<div class="affix has-pre"><span class="pre">$</span><input type="number" inputmode="decimal" id="qt-prior" value="0" min="0" step="any" ></div><div class="hint">From last year's Form 1040 (total tax line). Leave 0 to skip.</div></div>
+    <div class="field"><label style="font-weight:500;display:flex;gap:8px;align-items:center"><input type="checkbox" id="qt-hi"> Last year's AGI was over $150,000 ($75,000 if married filing separately)</label></div>
+    <details class="adv">
+      <summary>Tax figures used (editable)</summary>
+      <p class="muted">Pre-filled with 2026 federal figures from IRS Rev. Proc. 2025-32 and the IRS self-employment tax page. Change any value if the law changes or you are planning a different year.</p>
+      <div class="row3">
+        
+<div class="field"><label for="qt-std">Standard deduction</label>
+<div class="affix has-pre"><span class="pre">$</span><input type="number" inputmode="decimal" id="qt-std" value="16100" min="0" step="any" ></div></div>
+        
+<div class="field"><label for="qt-wagebase">Social Security wage base</label>
+<div class="affix has-pre"><span class="pre">$</span><input type="number" inputmode="decimal" id="qt-wagebase" value="184500" min="0" step="any" ></div></div>
+        
+<div class="field"><label for="qt-addl">Addl. Medicare threshold</label>
+<div class="affix has-pre"><span class="pre">$</span><input type="number" inputmode="decimal" id="qt-addl" value="200000" min="0" step="any" ></div></div>
+      </div>
+      <table class="bracket-table"><thead><tr><th>Taxable income up to</th><th>Rate</th></tr></thead><tbody id="qt-brackets"></tbody></table>
+      <p><button class="btn ghost small" id="qt-reset">Reset to 2026 figures</button></p>
+    </details>
+  </form>
+  <div class="panel results" aria-live="polite">
+    <div class="big-label">Estimated federal payment per quarter</div>
+    <div class="big" id="qt-out-q">—</div>
+    <p class="muted" id="qt-out-state" style="margin:4px 0 0"></p>
+    <div class="kpis">
+      <div class="kpi"><div class="k">Federal tax still due for year</div><div class="v" id="qt-out-annual">—</div></div>
+      <div class="kpi"><div class="k">Effective federal rate</div><div class="v" id="qt-out-eff">—</div></div>
+    </div>
+    <table class="breakdown">
+      <tr><td>Self-employment tax</td><td id="qt-b-se"></td></tr>
+      <tr><td>Additional Medicare tax</td><td id="qt-b-addl"></td></tr>
+      <tr><td>Adjusted gross income</td><td id="qt-b-agi"></td></tr>
+      <tr><td>Deduction</td><td id="qt-b-ded"></td></tr>
+      <tr><td>Taxable income</td><td id="qt-b-taxable"></td></tr>
+      <tr><td>Federal income tax</td><td id="qt-b-it"></td></tr>
+      <tr><td>Withholding</td><td id="qt-b-with"></td></tr>
+      <tr class="total"><td>Federal tax due for the year</td><td id="qt-b-total"></td></tr>
+    </table>
+    <p class="muted" id="qt-out-sh"></p>
+    <div class="label" style="margin-top:12px">2026 payment due dates</div>
+    <ul class="due-list">
+      <li><span>Q1 — April 15, 2026</span><span id="qt-d1"></span></li>
+      <li><span>Q2 — June 15, 2026</span><span id="qt-d2"></span></li>
+      <li><span>Q3 — September 15, 2026</span><span id="qt-d3"></span></li>
+      <li><span>Q4 — January 15, 2027</span><span id="qt-d4"></span></li>
+    </ul>
+    <div class="note"><strong>Estimate only.</strong> This tool does math on the numbers you enter. It is not tax, legal or financial advice. Check official IRS guidance or a qualified tax professional before you pay or file.</div>
+  </div>
+</div>
+  
+<!-- ═══ AD SLOT "quarterly-estimated-tax-calculator-below-tool" — Google AdSense placeholder. No ad code yet.
+     Reserved box is hidden until ADSENSE_ENABLED + ADSENSE_CLIENT are set in assets/config.js. ═══ -->
+<div class="ad-slot" data-monetize="ad" data-slot="quarterly-estimated-tax-calculator-below-tool" hidden>Advertisement</div>
+  <div class="article">
+    <article class="prose">
+      
+<h2>What quarterly estimated taxes are</h2>
+<p>Employees have tax withheld from every paycheck. When you're self-employed nobody withholds for you, so the IRS expects you to pay during the year through <strong>estimated tax payments</strong> using Form 1040-ES. In general you have to make them if you expect to owe at least $1,000 in federal tax for the year after withholding and credits. Paying too little, or paying late, can lead to an underpayment penalty even if you pay everything in full when you file.</p>
+<h2>How this estimate is calculated</h2>
+<ol>
+<li><strong>Self-employment tax:</strong> 15.3% of 92.35% of your net profit. The 12.4% Social Security part stops at the yearly wage base ($184,500 for 2026, reduced by any W-2 wages). The 2.9% Medicare part has no cap.</li>
+<li><strong>Additional Medicare tax:</strong> 0.9% on self-employment earnings above $200,000 (single and head of household) or $250,000 (married filing jointly), counting your wages first.</li>
+<li><strong>Adjusted gross income:</strong> profit plus other income, minus half of your self-employment tax (the deductible "employer-equivalent" portion).</li>
+<li><strong>Taxable income:</strong> AGI minus the larger of the standard deduction or your itemized deductions.</li>
+<li><strong>Income tax:</strong> taxable income run through the 2026 brackets for your filing status.</li>
+<li><strong>Quarterly payment:</strong> total federal tax minus withholding, divided by four. If you enter last year's tax, the calculator uses the safe-harbor amount when that is lower.</li>
+</ol>
+<h2>The safe-harbor rule</h2>
+<p>You generally avoid the underpayment penalty if your payments and withholding add up to at least the smaller of <strong>90% of this year's tax</strong> or <strong>100% of last year's tax</strong>. That second figure becomes 110% if last year's adjusted gross income was more than $150,000 ($75,000 if married filing separately). Paying based on last year's tax is popular because you know the number in advance, even when this year's income is hard to predict.</p>
+<h2>What this estimate leaves out</h2>
+<p>To keep it simple and honest, the calculator does <strong>not</strong> include the qualified business income (QBI) deduction, tax credits (such as the child tax credit), capital gains rates, retirement contributions, the self-employed health insurance deduction, or state-specific rules. Most of those lower your tax, so the result is usually on the cautious side. If your income is uneven through the year, the IRS annualized income method (Form 2210, Schedule AI) may allow smaller early payments.</p>
+<h2>How to pay</h2>
+<p>You can pay through IRS Direct Pay, your IRS Online Account, EFTPS, or by mailing a 1040-ES voucher. Your state may have its own estimated tax system with its own dates.</p>
+      
+<!-- ═══ AD SLOT "quarterly-estimated-tax-calculator-in-article" — Google AdSense placeholder. No ad code yet.
+     Reserved box is hidden until ADSENSE_ENABLED + ADSENSE_CLIENT are set in assets/config.js. ═══ -->
+<div class="ad-slot" data-monetize="ad" data-slot="quarterly-estimated-tax-calculator-in-article" hidden>Advertisement</div>
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq"><details><summary>Who has to pay quarterly estimated taxes?</summary><p>Generally, anyone who expects to owe at least $1,000 in federal tax for the year after subtracting withholding and refundable credits. That includes most freelancers, 1099 contractors, gig workers and sole proprietors with a profit.</p></details><details><summary>When are 2026 quarterly estimated taxes due?</summary><p>For tax year 2026 the four payments are due April 15, 2026, June 15, 2026, September 15, 2026 and January 15, 2027. When a due date falls on a weekend or legal holiday, it moves to the next business day.</p></details><details><summary>How much should I pay each quarter?</summary><p>A common approach is to estimate your total federal tax for the year, including self-employment tax, subtract any withholding, and divide by four. Paying at least the safe-harbor amount (the smaller of 90% of this year's tax or 100% of last year's, 110% if your AGI was over $150,000) generally avoids the underpayment penalty.</p></details><details><summary>Does this include self-employment tax?</summary><p>Yes. The estimate includes self-employment tax (Social Security and Medicare) and the additional 0.9% Medicare tax, plus federal income tax. State tax is shown separately as a rough figure based on the rate you enter.</p></details><details><summary>What happens if I don't pay estimated taxes?</summary><p>The IRS can charge an underpayment penalty, which works like interest on the amount you should have paid for each quarter. You still owe the tax itself when you file your return.</p></details><details><summary>Are the 2026 tax brackets in this calculator up to date?</summary><p>They are pre-filled from IRS Revenue Procedure 2025-32, which sets the 2026 brackets and standard deduction, and the Social Security wage base comes from the IRS self-employment tax page. All of them are editable, so you can update them if the law changes.</p></details><details><summary>Is this tax advice?</summary><p>No. It's an estimate based on the numbers you enter and simplified rules. For decisions about your own taxes, use official IRS guidance or talk to a tax professional.</p></details></div>
+      <h2>Sources</h2><ul class="sources"><li><a href="https://www.irs.gov/forms-pubs/about-form-1040-es" rel="noopener" target="_blank">IRS: About Form 1040-ES, Estimated Tax for Individuals</a></li><li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes" rel="noopener" target="_blank">IRS: Estimated taxes</a></li><li><a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" rel="noopener" target="_blank">IRS: Rev. Proc. 2025-32 (2026 tax brackets and standard deduction)</a></li><li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes" rel="noopener" target="_blank">IRS: Self-employment tax (Social Security and Medicare taxes)</a></li><li><a href="https://www.irs.gov/taxtopics/tc306" rel="noopener" target="_blank">IRS Tax Topic 306: Penalty for underpayment of estimated tax</a></li><li><a href="https://www.irs.gov/taxtopics/tc560" rel="noopener" target="_blank">IRS Tax Topic 560: Additional Medicare Tax</a></li></ul>
+       <p class="muted">Figures checked against the sources above on 2026-12-14. Tax rules change; always confirm with the IRS.</p>
+    </article>
+    <aside class="side">
+      
+<!-- ═══ UPSELL: "Pro invoice templates" → Gumroad. Link comes from GUMROAD_URL in assets/config.js (TODO). ═══ -->
+<div class="upsell" data-monetize="upsell" hidden>
+  <h3>Pro invoice templates</h3>
+  <p>A pack of polished, editable invoice, quote and receipt templates for Word, Google Docs and Excel/Sheets. Pay once, use forever.</p>
+  <a class="btn small" href="https://gumroad.com/l/TODO" rel="noopener" target="_blank">Get the template pack →</a>
+</div>
+      
+<!-- ═══ AFFILIATE RECOMMENDATIONS — placeholder entries live in assets/config.js (AFFILIATES, all TODO).
+     Hidden from visitors until at least one real affiliate link is filled in. ═══ -->
+<div class="side-card affiliates" data-monetize="affiliates" hidden>
+  <h3>Tools we recommend</h3>
+  <div class="aff-list"></div>
+  <p class="disclosure">Some of these are affiliate links: we may earn a commission at no extra cost to you.</p>
+</div>
+      <div class="side-card"><h3>More free tools</h3><ul><li><a href="../freelance-hourly-rate-calculator/">Freelance hourly rate calculator</a></li><li><a href="../free-invoice-generator/">Free invoice generator</a></li><li><a href="../late-fee-calculator/">Late fee &amp; interest calculator</a></li><li><a href="../self-employment-tax-calculator/">Self-employment tax calculator</a></li><li><a href="../profit-margin-markup-calculator/">Profit margin &amp; markup calculator</a></li></ul></div>
+      
+<!-- ═══ AD SLOT "quarterly-estimated-tax-calculator-sidebar" — Google AdSense placeholder. No ad code yet.
+     Reserved box is hidden until ADSENSE_ENABLED + ADSENSE_CLIENT are set in assets/config.js. ═══ -->
+<div class="ad-slot tall" data-monetize="ad" data-slot="quarterly-estimated-tax-calculator-sidebar" hidden>Advertisement</div>
+    </aside>
+  </div>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap cols">
+  <div>
+    <a class="brand" href="../"><span class="brand-mark">R</span>Ratewright</a>
+    <p class="disclaimer">Free tools that run in your browser. Results are estimates for planning only and are not tax, legal or financial advice. Nothing you type is sent to a server.</p>
+  </div>
+  <ul><li><a href="../freelance-hourly-rate-calculator/">Freelance hourly rate calculator</a></li><li><a href="../quarterly-estimated-tax-calculator/">Quarterly estimated tax calculator</a></li><li><a href="../free-invoice-generator/">Free invoice generator</a></li><li><a href="../late-fee-calculator/">Late fee & interest calculator</a></li><li><a href="../self-employment-tax-calculator/">Self-employment tax calculator</a></li><li><a href="../profit-margin-markup-calculator/">Profit margin & markup calculator</a></li>
+    <li><a href="../about/">About</a></li><li><a href="../privacy/">Privacy</a></li></ul>
+</div><div class="wrap"><p class="muted" style="margin-top:18px">© 2026 Ratewright</p></div></footer>
+<script src="../assets/config.js"></script>
+<script src="../assets/app.js"></script>
+
+<script src="../assets/tools/quarterly.js"></script>
+</body>
+</html>

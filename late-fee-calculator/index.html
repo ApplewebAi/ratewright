@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Late Payment Fee &amp; Interest Calculator for Invoices | Ratewright</title>
+<meta name="description" content="Calculate late fees and interest on an overdue invoice: simple annual interest, monthly percentage, monthly compounding or a flat fee, with a grace period.">
+<link rel="canonical" href="https://applewebai.github.io/ratewright/late-fee-calculator/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0f766e">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ratewright">
+<meta property="og:title" content="Late Payment Fee &amp; Interest Calculator for Invoices | Ratewright">
+<meta property="og:description" content="Calculate late fees and interest on an overdue invoice: simple annual interest, monthly percentage, monthly compounding or a flat fee, with a grace period.">
+<meta property="og:url" content="https://applewebai.github.io/ratewright/late-fee-calculator/">
+<meta property="og:image" content="https://applewebai.github.io/ratewright/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<!-- ═══ ADSENSE HEAD SLOT — intentionally empty. Do not paste ad code here; use assets/config.js. ═══ -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Late fee & interest calculator","url":"https://applewebai.github.io/ratewright/late-fee-calculator/","description":"Calculate late fees and interest on an overdue invoice: simple annual interest, monthly percentage, monthly compounding or a flat fee, with a grace period.","applicationCategory":"FinanceApplication","operatingSystem":"Any (runs in the browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Ratewright","url":"https://applewebai.github.io/ratewright/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I calculate interest on a late invoice?","acceptedAnswer":{"@type":"Answer","text":"For simple annual interest, multiply the unpaid amount by the annual rate and by the number of days late, then divide by 365. For a monthly rate, multiply by the monthly rate and by the number of months late."}},{"@type":"Question","name":"What is a typical late fee for freelancers?","acceptedAnswer":{"@type":"Answer","text":"Many contracts use 1% to 1.5% per month on the overdue balance, or a modest flat fee. What you can actually charge depends on your contract and on your state's rules."}},{"@type":"Question","name":"Can I charge a late fee if it wasn't in my contract?","acceptedAnswer":{"@type":"Answer","text":"It is much harder to enforce. Late fees are normally only collectible when the client agreed to them in advance. If your current contract doesn't include one, add a late-payment clause to future contracts and invoices."}},{"@type":"Question","name":"Is there a legal maximum for late fees?","acceptedAnswer":{"@type":"Answer","text":"Often, yes. Many US states set maximum interest rates (usury laws) or limits on late fees, and they differ from state to state. Check the rules that apply to you, or ask a qualified professional."}},{"@type":"Question","name":"What is a grace period?","acceptedAnswer":{"@type":"Answer","text":"A grace period is a number of days after the due date during which no late charges apply. For example, with a 5-day grace period, charges start on the sixth day after the due date."}},{"@type":"Question","name":"Should I use simple or compound interest?","acceptedAnswer":{"@type":"Answer","text":"Simple interest is more common for invoices and easier for clients to understand. Use compounding only if your contract specifically says so."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://applewebai.github.io/ratewright/"},{"@type":"ListItem","position":2,"name":"Late fee & interest calculator","item":"https://applewebai.github.io/ratewright/late-fee-calculator/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="../"><span class="brand-mark">R</span>Ratewright</a>
+  <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Tools ▾</button>
+  <nav class="nav" id="nav" aria-label="Tools"><a href="../freelance-hourly-rate-calculator/">Hourly rate</a><a href="../quarterly-estimated-tax-calculator/">Quarterly tax</a><a href="../free-invoice-generator/">Invoice generator</a><a href="../late-fee-calculator/" aria-current="page">Late fees</a><a href="../self-employment-tax-calculator/">SE tax</a><a href="../profit-margin-markup-calculator/">Margin & markup</a></nav>
+</div></header>
+<main id="main">
+
+<div class="wrap">
+  <div class="page-head"><div class="crumbs"><a href="../">Home</a> › Late fee &amp; interest calculator</div><h1>Late fee &amp; interest calculator</h1><p class="lede">Work out what you can add to an overdue invoice under the late-payment terms you agreed with your client.</p></div>
+  
+<div class="calc">
+  <form class="panel" id="lf-form" onsubmit="return false">
+    <h2>Invoice details</h2>
+    
+<div class="field"><label for="lf-amount">Unpaid invoice amount</label>
+<div class="affix has-pre"><span class="pre">$</span><input type="number" inputmode="decimal" id="lf-amount" value="2500" min="0" step="any" ></div></div>
+    <div class="row2">
+      <div class="field"><label for="lf-due">Due date</label><input type="date" id="lf-due"></div>
+      <div class="field"><label for="lf-paid">Payment date (or today)</label><input type="date" id="lf-paid"></div>
+    </div>
+    
+<div class="field"><label for="lf-grace">Grace period (days)</label>
+<input type="number" inputmode="decimal" id="lf-grace" value="0" min="0" step="any" ><div class="hint">Days after the due date before charges start.</div></div>
+    <div class="label">How late charges work in your contract</div>
+    <div class="seg" id="lf-method" role="group" aria-label="Late fee method" style="margin-bottom:14px">
+      <button type="button" data-v="annual" aria-pressed="true">Annual interest</button>
+      <button type="button" data-v="monthly" aria-pressed="false">Monthly %</button>
+      <button type="button" data-v="compound" aria-pressed="false">Monthly, compounding</button>
+      <button type="button" data-v="flat" aria-pressed="false">Flat fee</button>
+      <button type="button" data-v="both" aria-pressed="false">Flat fee + interest</button>
+    </div>
+    <div id="lf-g-rate"><div class="field"><label for="lf-rate" id="lf-rate-label">Interest rate per year (APR)</label><div class="affix has-suf"><input type="number" inputmode="decimal" id="lf-rate" value="12" min="0" step="any"><span class="suf">%</span></div></div></div>
+    <div id="lf-g-flat">
+<div class="field"><label for="lf-flat">Flat late fee</label>
+<div class="affix has-pre"><span class="pre">$</span><input type="number" inputmode="decimal" id="lf-flat" value="50" min="0" step="any" ></div></div></div>
+  </form>
+  <div class="panel results" aria-live="polite">
+    <div class="big-label">Late charges</div>
+    <div class="big" id="lf-out-total">—</div>
+    <p class="muted" id="lf-out-msg" style="margin:4px 0 0"></p>
+    <div class="kpis">
+      <div class="kpi"><div class="k">New total owed</div><div class="v" id="lf-out-owed">—</div></div>
+      <div class="kpi"><div class="k">Interest accrues</div><div class="v" id="lf-out-daily" style="font-size:16px">—</div></div>
+    </div>
+    <table class="breakdown">
+      <tr><td>Days past due</td><td id="lf-out-days"></td></tr>
+      <tr><td>Days charged (after grace)</td><td id="lf-out-charge"></td></tr>
+      <tr><td>Interest</td><td id="lf-out-int"></td></tr>
+      <tr><td>Flat fee</td><td id="lf-out-flat"></td></tr>
+      <tr class="total"><td>Total late charges</td><td id="lf-out-total2"></td></tr>
+    </table>
+    <div class="note">Only charge late fees your client agreed to in writing (in your contract or on the invoice before work began). Many US states cap interest rates or late fees, and the limits differ, so check the rules that apply to you. This is not legal advice.</div>
+  </div>
+</div>
+  
+<!-- ═══ AD SLOT "late-fee-calculator-below-tool" — Google AdSense placeholder. No ad code yet.
+     Reserved box is hidden until ADSENSE_ENABLED + ADSENSE_CLIENT are set in assets/config.js. ═══ -->
+<div class="ad-slot" data-monetize="ad" data-slot="late-fee-calculator-below-tool" hidden>Advertisement</div>
+  <div class="article">
+    <article class="prose">
+      
+<h2>How late fees and interest are calculated</h2>
+<p>Pick the method that matches the late-payment clause in your contract or invoice terms.</p>
+<div class="formula">Annual interest: amount × annual rate × days late ÷ 365<br>Monthly %: amount × monthly rate × days late ÷ (365 ÷ 12)<br>Monthly compounding: amount × ((1 + monthly rate)^(days late ÷ (365 ÷ 12)) − 1)<br>Flat fee: a fixed amount once the payment is late</div>
+<p>Days late are counted from the due date to the payment date, minus any grace period. For example, a $2,500 invoice paid 45 days late at 12% a year accrues $2,500 × 0.12 × 45 ÷ 365 ≈ $36.99 of interest.</p>
+<h2>Before you charge a late fee</h2>
+<ul>
+<li><strong>Put it in writing first.</strong> A late fee is easiest to enforce when the client agreed to it before the work began, for example in your contract and on every invoice ("1% per month on balances over 30 days").</li>
+<li><strong>Check the limits.</strong> Many states cap the interest or fees you can charge, and some rules apply only to consumers or only to businesses. If you aren't sure, ask a local attorney or your state's consumer protection office.</li>
+<li><strong>Be reasonable.</strong> A friendly reminder a few days after the due date often gets you paid faster than a fee does. Use the fee for clients who keep paying late.</li>
+</ul>
+<h2>Preventing late payments</h2>
+<p>Clear terms, a specific due date (not "Net 30" alone), easy payment options and a deposit up front all reduce late payments. Our <a href="../free-invoice-generator/">free invoice generator</a> lets you put your late-payment terms right on the invoice.</p>
+      
+<!-- ═══ AD SLOT "late-fee-calculator-in-article" — Google AdSense placeholder. No ad code yet.
+     Reserved box is hidden until ADSENSE_ENABLED + ADSENSE_CLIENT are set in assets/config.js. ═══ -->
+<div class="ad-slot" data-monetize="ad" data-slot="late-fee-calculator-in-article" hidden>Advertisement</div>
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq"><details><summary>How do I calculate interest on a late invoice?</summary><p>For simple annual interest, multiply the unpaid amount by the annual rate and by the number of days late, then divide by 365. For a monthly rate, multiply by the monthly rate and by the number of months late.</p></details><details><summary>What is a typical late fee for freelancers?</summary><p>Many contracts use 1% to 1.5% per month on the overdue balance, or a modest flat fee. What you can actually charge depends on your contract and on your state's rules.</p></details><details><summary>Can I charge a late fee if it wasn't in my contract?</summary><p>It is much harder to enforce. Late fees are normally only collectible when the client agreed to them in advance. If your current contract doesn't include one, add a late-payment clause to future contracts and invoices.</p></details><details><summary>Is there a legal maximum for late fees?</summary><p>Often, yes. Many US states set maximum interest rates (usury laws) or limits on late fees, and they differ from state to state. Check the rules that apply to you, or ask a qualified professional.</p></details><details><summary>What is a grace period?</summary><p>A grace period is a number of days after the due date during which no late charges apply. For example, with a 5-day grace period, charges start on the sixth day after the due date.</p></details><details><summary>Should I use simple or compound interest?</summary><p>Simple interest is more common for invoices and easier for clients to understand. Use compounding only if your contract specifically says so.</p></details></div>
+      
+    </article>
+    <aside class="side">
+      
+<!-- ═══ UPSELL: "Pro invoice templates" → Gumroad. Link comes from GUMROAD_URL in assets/config.js (TODO). ═══ -->
+<div class="upsell" data-monetize="upsell" hidden>
+  <h3>Pro invoice templates</h3>
+  <p>A pack of polished, editable invoice, quote and receipt templates for Word, Google Docs and Excel/Sheets. Pay once, use forever.</p>
+  <a class="btn small" href="https://gumroad.com/l/TODO" rel="noopener" target="_blank">Get the template pack →</a>
+</div>
+      
+<!-- ═══ AFFILIATE RECOMMENDATIONS — placeholder entries live in assets/config.js (AFFILIATES, all TODO).
+     Hidden from visitors until at least one real affiliate link is filled in. ═══ -->
+<div class="side-card affiliates" data-monetize="affiliates" hidden>
+  <h3>Tools we recommend</h3>
+  <div class="aff-list"></div>
+  <p class="disclosure">Some of these are affiliate links: we may earn a commission at no extra cost to you.</p>
+</div>
+      <div class="side-card"><h3>More free tools</h3><ul><li><a href="../freelance-hourly-rate-calculator/">Freelance hourly rate calculator</a></li><li><a href="../quarterly-estimated-tax-calculator/">Quarterly estimated tax calculator</a></li><li><a href="../free-invoice-generator/">Free invoice generator</a></li><li><a href="../self-employment-tax-calculator/">Self-employment tax calculator</a></li><li><a href="../profit-margin-markup-calculator/">Profit margin &amp; markup calculator</a></li></ul></div>
+      
+<!-- ═══ AD SLOT "late-fee-calculator-sidebar" — Google AdSense placeholder. No ad code yet.
+     Reserved box is hidden until ADSENSE_ENABLED + ADSENSE_CLIENT are set in assets/config.js. ═══ -->
+<div class="ad-slot tall" data-monetize="ad" data-slot="late-fee-calculator-sidebar" hidden>Advertisement</div>
+    </aside>
+  </div>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap cols">
+  <div>
+    <a class="brand" href="../"><span class="brand-mark">R</span>Ratewright</a>
+    <p class="disclaimer">Free tools that run in your browser. Results are estimates for planning only and are not tax, legal or financial advice. Nothing you type is sent to a server.</p>
+  </div>
+  <ul><li><a href="../freelance-hourly-rate-calculator/">Freelance hourly rate calculator</a></li><li><a href="../quarterly-estimated-tax-calculator/">Quarterly estimated tax calculator</a></li><li><a href="../free-invoice-generator/">Free invoice generator</a></li><li><a href="../late-fee-calculator/">Late fee & interest calculator</a></li><li><a href="../self-employment-tax-calculator/">Self-employment tax calculator</a></li><li><a href="../profit-margin-markup-calculator/">Profit margin & markup calculator</a></li>
+    <li><a href="../about/">About</a></li><li><a href="../privacy/">Privacy</a></li></ul>
+</div><div class="wrap"><p class="muted" style="margin-top:18px">© 2026 Ratewright</p></div></footer>
+<script src="../assets/config.js"></script>
+<script src="../assets/app.js"></script>
+
+<script src="../assets/tools/latefee.js"></script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profit Margin &amp; Markup Calculator — Price, Margin, Markup</title>
+<meta name="description" content="Free profit margin and markup calculator: find your margin and markup from cost and price, or the price you need to hit a target margin or markup.">
+<link rel="canonical" href="https://applewebai.github.io/ratewright/profit-margin-markup-calculator/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0f766e">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ratewright">
+<meta property="og:title" content="Profit Margin &amp; Markup Calculator — Price, Margin, Markup">
+<meta property="og:description" content="Free profit margin and markup calculator: find your margin and markup from cost and price, or the price you need to hit a target margin or markup.">
+<meta property="og:url" content="https://applewebai.github.io/ratewright/profit-margin-markup-calculator/">
+<meta property="og:image" content="https://applewebai.github.io/ratewright/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<!-- ═══ ADSENSE HEAD SLOT — intentionally empty. Do not paste ad code here; use assets/config.js. ═══ -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Profit margin & markup calculator","url":"https://applewebai.github.io/ratewright/profit-margin-markup-calculator/","description":"Free profit margin and markup calculator: find your margin and markup from cost and price, or the price you need to hit a target margin or markup.","applicationCategory":"BusinessApplication","operatingSystem":"Any (runs in the browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Ratewright","url":"https://applewebai.github.io/ratewright/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the difference between margin and markup?","acceptedAnswer":{"@type":"Answer","text":"Margin is profit divided by the selling price. Markup is profit divided by the cost. For the same sale, markup is always the larger number: selling something that costs $60 for $100 is a 40% margin but a 66.7% markup."}},{"@type":"Question","name":"How do I calculate the selling price from a target margin?","acceptedAnswer":{"@type":"Answer","text":"Divide the cost by one minus the margin. For a 40% margin on a $60 cost, the price is $60 ÷ (1 − 0.40) = $100."}},{"@type":"Question","name":"How do I convert markup to margin?","acceptedAnswer":{"@type":"Answer","text":"Margin = markup ÷ (1 + markup). A 50% markup equals 0.5 ÷ 1.5 = 33.3% margin."}},{"@type":"Question","name":"Can profit margin be more than 100%?","acceptedAnswer":{"@type":"Answer","text":"No. Margin is a share of the price, so it can approach 100% but never reach it. Markup, on the other hand, can be any size; a 300% markup is perfectly possible."}},{"@type":"Question","name":"What is a good profit margin?","acceptedAnswer":{"@type":"Answer","text":"It varies a lot by industry and business model. Compare yourself with businesses like yours, and above all make sure your margin covers your overhead, taxes and the income you need."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://applewebai.github.io/ratewright/"},{"@type":"ListItem","position":2,"name":"Profit margin & markup calculator","item":"https://applewebai.github.io/ratewright/profit-margin-markup-calculator/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="../"><span class="brand-mark">R</span>Ratewright</a>
+  <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Tools ▾</button>
+  <nav class="nav" id="nav" aria-label="Tools"><a href="../freelance-hourly-rate-calculator/">Hourly rate</a><a href="../quarterly-estimated-tax-calculator/">Quarterly tax</a><a href="../free-invoice-generator/">Invoice generator</a><a href="../late-fee-calculator/">Late fees</a><a href="../self-employment-tax-calculator/">SE tax</a><a href="../profit-margin-markup-calculator/" aria-current="page">Margin & markup</a></nav>
+</div></header>
+<main id="main">
+
+<div class="wrap">
+  <div class="page-head"><div class="crumbs"><a href="../">Home</a> › Profit margin &amp; markup calculator</div><h1>Profit margin &amp; markup calculator</h1><p class="lede">Find your profit margin and markup from cost and price, or work out the price you need for a target margin or markup.</p></div>
+  
+<div class="calc">
+  <form class="panel" id="pm-form" onsubmit="return false">
+    <div class="label">I know…</div>
+    <div class="seg" id="pm-mode" role="group" aria-label="Calculation mode" style="margin-bottom:16px">
+      <button type="button" data-v="price" aria-pressed="true">Cost &amp; price</button>
+      <button type="button" data-v="margin" aria-pressed="false">Cost &amp; target margin</button>
+      <button type="button" data-v="markup" aria-pressed="false">Cost &amp; target markup</button>
+    </div>
+    
+<div class="field"><label for="pm-cost">Cost</label>
+<div class="affix has-pre"><span class="pre">$</span><input type="number" inputmode="decimal" id="pm-cost" value="60" min="0" step="any" ></div><div class="hint">What the product or service costs you to deliver.</div></div>
+    <div id="pm-g-price">
+<div class="field"><label for="pm-price">Selling price</label>
+<div class="affix has-pre"><span class="pre">$</span><input type="number" inputmode="decimal" id="pm-price" value="100" min="0" step="any" ></div></div></div>
+    <div id="pm-g-margin">
+<div class="field"><label for="pm-margin">Target profit margin</label>
+<div class="affix has-suf"><input type="number" inputmode="decimal" id="pm-margin" value="40" min="0" step="any" ><span class="suf">%</span></div><div class="hint">Profit as a share of the selling price. Must be below 100%.</div></div></div>
+    <div id="pm-g-markup">
+<div class="field"><label for="pm-markup">Target markup</label>
+<div class="affix has-suf"><input type="number" inputmode="decimal" id="pm-markup" value="50" min="0" step="any" ><span class="suf">%</span></div><div class="hint">Profit as a share of cost.</div></div></div>
+  </form>
+  <div class="panel results" aria-live="polite">
+    <div class="big-label">Profit margin</div>
+    <div class="big" id="pm-out-margin">—</div>
+    <div class="kpis">
+      <div class="kpi"><div class="k">Markup</div><div class="v" id="pm-out-markup">—</div></div>
+      <div class="kpi"><div class="k">Profit per sale</div><div class="v" id="pm-out-profit">—</div></div>
+      <div class="kpi" style="grid-column:1/-1"><div class="k">Selling price</div><div class="v" id="pm-out-price">—</div></div>
+    </div>
+    <p class="muted" id="pm-out-warn"></p>
+    <div class="label" style="margin-top:8px">Margin ↔ markup quick reference</div>
+    <table class="breakdown">
+      <tr><td>10% margin</td><td>11.1% markup</td></tr>
+      <tr><td>20% margin</td><td>25% markup</td></tr>
+      <tr><td>25% margin</td><td>33.3% markup</td></tr>
+      <tr><td>33.3% margin</td><td>50% markup</td></tr>
+      <tr><td>50% margin</td><td>100% markup</td></tr>
+      <tr><td>60% margin</td><td>150% markup</td></tr>
+    </table>
+  </div>
+</div>
+  
+<!-- ═══ AD SLOT "profit-margin-markup-calculator-below-tool" — Google AdSense placeholder. No ad code yet.
+     Reserved box is hidden until ADSENSE_ENABLED + ADSENSE_CLIENT are set in assets/config.js. ═══ -->
+<div class="ad-slot" data-monetize="ad" data-slot="profit-margin-markup-calculator-below-tool" hidden>Advertisement</div>
+  <div class="article">
+    <article class="prose">
+      
+<h2>Margin vs. markup</h2>
+<p>Both describe the same profit, measured against different things. <strong>Margin</strong> is profit as a share of the <em>selling price</em>. <strong>Markup</strong> is profit as a share of the <em>cost</em>. Mixing them up is one of the most common pricing mistakes: a 50% markup is only a 33% margin.</p>
+<div class="formula">Profit = price − cost<br>Margin = profit ÷ price × 100<br>Markup = profit ÷ cost × 100<br>Price for a target margin = cost ÷ (1 − margin)<br>Price for a target markup = cost × (1 + markup)</div>
+<h3>Example</h3>
+<p>A service costs you $60 to deliver and you sell it for $100. Profit is $40, margin is 40% ($40 ÷ $100) and markup is 66.7% ($40 ÷ $60).</p>
+<h3>Converting between them</h3>
+<div class="formula">Markup = margin ÷ (1 − margin)<br>Margin = markup ÷ (1 + markup)</div>
+<h2>Which one should freelancers use?</h2>
+<p>Use <strong>margin</strong> to understand your business: it tells you how much of every dollar of revenue you keep, and it is what accountants and lenders look at. Use <strong>markup</strong> when you build prices from costs, for example when you resell software licences, printing or subcontracted work to a client.</p>
+<h3>What counts as "cost" for a service business?</h3>
+<p>For a single job, count the direct costs: subcontractors, materials, stock assets, licences bought for that client. For pricing your time, it is often more useful to start from the <a href="../freelance-hourly-rate-calculator/">hourly rate calculator</a>, which already builds in overhead and taxes.</p>
+      
+<!-- ═══ AD SLOT "profit-margin-markup-calculator-in-article" — Google AdSense placeholder. No ad code yet.
+     Reserved box is hidden until ADSENSE_ENABLED + ADSENSE_CLIENT are set in assets/config.js. ═══ -->
+<div class="ad-slot" data-monetize="ad" data-slot="profit-margin-markup-calculator-in-article" hidden>Advertisement</div>
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq"><details><summary>What is the difference between margin and markup?</summary><p>Margin is profit divided by the selling price. Markup is profit divided by the cost. For the same sale, markup is always the larger number: selling something that costs $60 for $100 is a 40% margin but a 66.7% markup.</p></details><details><summary>How do I calculate the selling price from a target margin?</summary><p>Divide the cost by one minus the margin. For a 40% margin on a $60 cost, the price is $60 ÷ (1 − 0.40) = $100.</p></details><details><summary>How do I convert markup to margin?</summary><p>Margin = markup ÷ (1 + markup). A 50% markup equals 0.5 ÷ 1.5 = 33.3% margin.</p></details><details><summary>Can profit margin be more than 100%?</summary><p>No. Margin is a share of the price, so it can approach 100% but never reach it. Markup, on the other hand, can be any size; a 300% markup is perfectly possible.</p></details><details><summary>What is a good profit margin?</summary><p>It varies a lot by industry and business model. Compare yourself with businesses like yours, and above all make sure your margin covers your overhead, taxes and the income you need.</p></details></div>
+      
+    </article>
+    <aside class="side">
+      
+<!-- ═══ UPSELL: "Pro invoice templates" → Gumroad. Link comes from GUMROAD_URL in assets/config.js (TODO). ═══ -->
+<div class="upsell" data-monetize="upsell" hidden>
+  <h3>Pro invoice templates</h3>
+  <p>A pack of polished, editable invoice, quote and receipt templates for Word, Google Docs and Excel/Sheets. Pay once, use forever.</p>
+  <a class="btn small" href="https://gumroad.com/l/TODO" rel="noopener" target="_blank">Get the template pack →</a>
+</div>
+      
+<!-- ═══ AFFILIATE RECOMMENDATIONS — placeholder entries live in assets/config.js (AFFILIATES, all TODO).
+     Hidden from visitors until at least one real affiliate link is filled in. ═══ -->
+<div class="side-card affiliates" data-monetize="affiliates" hidden>
+  <h3>Tools we recommend</h3>
+  <div class="aff-list"></div>
+  <p class="disclosure">Some of these are affiliate links: we may earn a commission at no extra cost to you.</p>
+</div>
+      <div class="side-card"><h3>More free tools</h3><ul><li><a href="../freelance-hourly-rate-calculator/">Freelance hourly rate calculator</a></li><li><a href="../quarterly-estimated-tax-calculator/">Quarterly estimated tax calculator</a></li><li><a href="../free-invoice-generator/">Free invoice generator</a></li><li><a href="../late-fee-calculator/">Late fee &amp; interest calculator</a></li><li><a href="../self-employment-tax-calculator/">Self-employment tax calculator</a></li></ul></div>
+      
+<!-- ═══ AD SLOT "profit-margin-markup-calculator-sidebar" — Google AdSense placeholder. No ad code yet.
+     Reserved box is hidden until ADSENSE_ENABLED + ADSENSE_CLIENT are set in assets/config.js. ═══ -->
+<div class="ad-slot tall" data-monetize="ad" data-slot="profit-margin-markup-calculator-sidebar" hidden>Advertisement</div>
+    </aside>
+  </div>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap cols">
+  <div>
+    <a class="brand" href="../"><span class="brand-mark">R</span>Ratewright</a>
+    <p class="disclaimer">Free tools that run in your browser. Results are estimates for planning only and are not tax, legal or financial advice. Nothing you type is sent to a server.</p>
+  </div>
+  <ul><li><a href="../freelance-hourly-rate-calculator/">Freelance hourly rate calculator</a></li><li><a href="../quarterly-estimated-tax-calculator/">Quarterly estimated tax calculator</a></li><li><a href="../free-invoice-generator/">Free invoice generator</a></li><li><a href="../late-fee-calculator/">Late fee & interest calculator</a></li><li><a href="../self-employment-tax-calculator/">Self-employment tax calculator</a></li><li><a href="../profit-margin-markup-calculator/">Profit margin & markup calculator</a></li>
+    <li><a href="../about/">About</a></li><li><a href="../privacy/">Privacy</a></li></ul>
+</div><div class="wrap"><p class="muted" style="margin-top:18px">© 2026 Ratewright</p></div></footer>
+<script src="../assets/config.js"></script>
+<script src="../assets/app.js"></script>
+
+<script src="../assets/tools/margin.js"></script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freelance Hourly Rate Calculator — Find Your Hourly &amp; Day Rate</title>
+<meta name="description" content="Free freelance rate calculator: enter the income you want, your expenses, time off and billable hours to get the hourly and day rate you need to charge.">
+<link rel="canonical" href="https://applewebai.github.io/ratewright/freelance-hourly-rate-calculator/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0f766e">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ratewright">
+<meta property="og:title" content="Freelance Hourly Rate Calculator — Find Your Hourly &amp; Day Rate">
+<meta property="og:description" content="Free freelance rate calculator: enter the income you want, your expenses, time off and billable hours to get the hourly and day rate you need to charge.">
+<meta property="og:url" content="https://applewebai.github.io/ratewright/freelance-hourly-rate-calculator/">
+<meta property="og:image" content="https://applewebai.github.io/ratewright/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<!-- ═══ ADSENSE HEAD SLOT — intentionally empty. Do not paste ad code here; use assets/config.js. ═══ -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Freelance hourly rate calculator","url":"https://applewebai.github.io/ratewright/freelance-hourly-rate-calculator/","description":"Free freelance rate calculator: enter the income you want, your expenses, time off and billable hours to get the hourly and day rate you need to charge.","applicationCategory":"BusinessApplication","operatingSystem":"Any (runs in the browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Ratewright","url":"https://applewebai.github.io/ratewright/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I calculate my freelance hourly rate?","acceptedAnswer":{"@type":"Answer","text":"Add the income you want to keep, the taxes on it and your yearly business expenses to get the revenue you need. Then divide by the hours you can actually bill in a year: working weeks times hours per week times the share of hours that are billable."}},{"@type":"Question","name":"Why is my freelance rate so much higher than my old salary per hour?","acceptedAnswer":{"@type":"Answer","text":"An employer pays part of your payroll taxes, your equipment, your paid time off and the hours you spend on admin. As a freelancer you cover all of those yourself, so the same take-home pay needs a higher hourly rate, often 1.5 to 2 times the employee equivalent."}},{"@type":"Question","name":"What is a good billable percentage for freelancers?","acceptedAnswer":{"@type":"Answer","text":"It depends on the work, but many freelancers bill somewhere between 50% and 75% of the hours they work. The rest goes to finding clients, invoicing, email and learning. Track your time for a few weeks to find yours."}},{"@type":"Question","name":"How do I convert an hourly rate to a day rate?","acceptedAnswer":{"@type":"Answer","text":"Multiply your hourly rate by the hours in a working day you'd charge for, usually 7 or 8. Some freelancers round the day rate up because a full-day booking blocks other work."}},{"@type":"Question","name":"Should I charge hourly or per project?","acceptedAnswer":{"@type":"Answer","text":"Hourly is simple and safe when scope is unclear. Project pricing lets you earn more when you work efficiently, but you carry the risk if the work takes longer. Either way, the hourly rate from this calculator is your floor."}},{"@type":"Question","name":"Does this calculator include taxes?","acceptedAnswer":{"@type":"Answer","text":"It reserves the tax percentage you enter. It doesn't calculate your actual tax bill. Use the self-employment tax and quarterly estimated tax calculators on this site for that."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://applewebai.github.io/ratewright/"},{"@type":"ListItem","position":2,"name":"Freelance hourly rate calculator","item":"https://applewebai.github.io/ratewright/freelance-hourly-rate-calculator/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="../"><span class="brand-mark">R</span>Ratewright</a>
+  <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Tools ▾</button>
+  <nav class="nav" id="nav" aria-label="Tools"><a href="../freelance-hourly-rate-calculator/" aria-current="page">Hourly rate</a><a href="../quarterly-estimated-tax-calculator/">Quarterly tax</a><a href="../free-invoice-generator/">Invoice generator</a><a href="../late-fee-calculator/">Late fees</a><a href="../self-employment-tax-calculator/">SE tax</a><a href="../profit-margin-markup-calculator/">Margin & markup</a></nav>
+</div></header>
+<main id="main">
+
+<div class="wrap">
+  <div class="page-head"><div class="crumbs"><a href="../">Home</a> › Freelance hourly rate calculator</div><h1>Freelance hourly rate calculator</h1><p class="lede">Work backwards from the income you want to the hourly and day rate you need to charge, after taxes, expenses, time off and unbillable hours.</p></div>
+  
+<div class="calc">
+  <form class="panel" id="hr-form" onsubmit="return false">
+    <h2>Your numbers</h2>
+    
+<div class="field"><label for="hr-income">Take-home income you want per year</label>
+<div class="affix has-pre"><span class="pre">$</span><input type="number" inputmode="decimal" id="hr-income" value="75000" min="0" step="any" ></div><div class="hint">What you want to keep after taxes and business costs.</div></div>
+    <div class="row2">
+      
+<div class="field"><label for="hr-expenses">Business expenses per year</label>
+<div class="affix has-pre"><span class="pre">$</span><input type="number" inputmode="decimal" id="hr-expenses" value="9000" min="0" step="any" ></div><div class="hint">Software, equipment, insurance, coworking, health plan…</div></div>
+      
+<div class="field"><label for="hr-tax">Tax set-aside</label>
+<div class="affix has-suf"><input type="number" inputmode="decimal" id="hr-tax" value="28" min="0" step="any" max="95"><span class="suf">%</span></div><div class="hint">Share of pre-tax profit you put aside for taxes.</div></div>
+    </div>
+    <div class="row2">
+      
+<div class="field"><label for="hr-weeksoff">Weeks off per year</label>
+<input type="number" inputmode="decimal" id="hr-weeksoff" value="6" min="0" step="any" max="52"><div class="hint">Vacation + public holidays + sick days.</div></div>
+      
+<div class="field"><label for="hr-hours">Hours worked per week</label>
+<input type="number" inputmode="decimal" id="hr-hours" value="40" min="0" step="any" ></div>
+    </div>
+    <div class="row2">
+      
+<div class="field"><label for="hr-billable">Billable share of those hours</label>
+<div class="affix has-suf"><input type="number" inputmode="decimal" id="hr-billable" value="65" min="0" step="any" max="100"><span class="suf">%</span></div><div class="hint">Admin, sales and learning aren't billable. 50–75% is common.</div></div>
+      
+<div class="field"><label for="hr-hpd">Hours in your day rate</label>
+<input type="number" inputmode="decimal" id="hr-hpd" value="8" min="0" step="any" ></div>
+    </div>
+    
+<div class="field"><label for="hr-buffer">Profit / safety buffer</label>
+<div class="affix has-suf"><input type="number" inputmode="decimal" id="hr-buffer" value="10" min="0" step="any" ><span class="suf">%</span></div><div class="hint">Extra margin for slow months and late payers.</div></div>
+  </form>
+  <div class="panel results" aria-live="polite">
+    <div class="big-label">Minimum hourly rate</div>
+    <div class="big" id="hr-out-rate">—</div>
+    <div class="kpis">
+      <div class="kpi"><div class="k">Day rate</div><div class="v" id="hr-out-day">—</div></div>
+      <div class="kpi"><div class="k">Revenue per month</div><div class="v" id="hr-out-month">—</div></div>
+      <div class="kpi"><div class="k">Billable hours / year</div><div class="v" id="hr-out-hours">—</div></div>
+      <div class="kpi"><div class="k">Working weeks</div><div class="v" id="hr-out-weeks">—</div></div>
+    </div>
+    <table class="breakdown">
+      <tr><td>Take-home income</td><td id="hr-b-income"></td></tr>
+      <tr><td>Taxes set aside</td><td id="hr-b-tax"></td></tr>
+      <tr><td>Business expenses</td><td id="hr-b-exp"></td></tr>
+      <tr><td>Buffer</td><td id="hr-b-buffer"></td></tr>
+      <tr class="total"><td>Revenue you need</td><td id="hr-b-gross"></td></tr>
+    </table>
+    <p class="muted" id="hr-out-salary-eq"></p>
+    <p class="muted">Weekly revenue target: <strong id="hr-out-week"></strong></p>
+  </div>
+</div>
+  
+<!-- ═══ AD SLOT "freelance-hourly-rate-calculator-below-tool" — Google AdSense placeholder. No ad code yet.
+     Reserved box is hidden until ADSENSE_ENABLED + ADSENSE_CLIENT are set in assets/config.js. ═══ -->
+<div class="ad-slot" data-monetize="ad" data-slot="freelance-hourly-rate-calculator-below-tool" hidden>Advertisement</div>
+  <div class="article">
+    <article class="prose">
+      
+<h2>How this calculator works</h2>
+<p>Most people set a freelance rate by taking an old salary and dividing by 2,080 hours (40 hours × 52 weeks). That leaves you short, because as a freelancer you pay your own taxes, your own software and equipment, and you are not paid for holidays, sick days, sales calls or bookkeeping. This calculator starts from what you want to <em>keep</em> and works backwards.</p>
+<div class="formula">Revenue needed = (take-home ÷ (1 − tax set-aside) + expenses) × (1 + buffer)<br>Billable hours = (52 − weeks off) × hours per week × billable share<br>Hourly rate = revenue needed ÷ billable hours</div>
+<h3>Choosing a tax set-aside</h3>
+<p>The tax set-aside is a planning percentage, not a tax calculation. Self-employed people in the US pay self-employment tax (15.3% on most of their net earnings) on top of federal and state income tax, so the total share can be much higher than an employee is used to. Use our <a href="../self-employment-tax-calculator/">self-employment tax calculator</a> and <a href="../quarterly-estimated-tax-calculator/">quarterly estimated tax calculator</a> to get a number that fits your situation, then put it here.</p>
+<h3>Why billable share matters so much</h3>
+<p>If you work 40 hours a week but only 26 of them are client work, every billable hour has to pay for the other 14. Dropping the billable share from 75% to 50% raises the rate you need by half. Tracking your time for a few weeks is the fastest way to find your real number.</p>
+<h3>Hourly rate vs. day rate vs. project price</h3>
+<p>The day rate here is simply your hourly rate times the hours in your day rate. Many freelancers quote day or project prices instead of hours, because clients compare outcomes, not hours. Use the hourly rate as your floor: a project price should come out at or above it once you estimate the hours honestly.</p>
+<h3>Sanity-check against the market</h3>
+<p>This number is the minimum <em>you</em> need. It doesn't tell you what clients in your field will pay. If the market pays more, charge more. If it pays less, look at the levers: fewer expenses, more billable hours, a narrower niche, or higher-value services.</p>
+      
+<!-- ═══ AD SLOT "freelance-hourly-rate-calculator-in-article" — Google AdSense placeholder. No ad code yet.
+     Reserved box is hidden until ADSENSE_ENABLED + ADSENSE_CLIENT are set in assets/config.js. ═══ -->
+<div class="ad-slot" data-monetize="ad" data-slot="freelance-hourly-rate-calculator-in-article" hidden>Advertisement</div>
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq"><details><summary>How do I calculate my freelance hourly rate?</summary><p>Add the income you want to keep, the taxes on it and your yearly business expenses to get the revenue you need. Then divide by the hours you can actually bill in a year: working weeks times hours per week times the share of hours that are billable.</p></details><details><summary>Why is my freelance rate so much higher than my old salary per hour?</summary><p>An employer pays part of your payroll taxes, your equipment, your paid time off and the hours you spend on admin. As a freelancer you cover all of those yourself, so the same take-home pay needs a higher hourly rate, often 1.5 to 2 times the employee equivalent.</p></details><details><summary>What is a good billable percentage for freelancers?</summary><p>It depends on the work, but many freelancers bill somewhere between 50% and 75% of the hours they work. The rest goes to finding clients, invoicing, email and learning. Track your time for a few weeks to find yours.</p></details><details><summary>How do I convert an hourly rate to a day rate?</summary><p>Multiply your hourly rate by the hours in a working day you'd charge for, usually 7 or 8. Some freelancers round the day rate up because a full-day booking blocks other work.</p></details><details><summary>Should I charge hourly or per project?</summary><p>Hourly is simple and safe when scope is unclear. Project pricing lets you earn more when you work efficiently, but you carry the risk if the work takes longer. Either way, the hourly rate from this calculator is your floor.</p></details><details><summary>Does this calculator include taxes?</summary><p>It reserves the tax percentage you enter. It doesn't calculate your actual tax bill. Use the self-employment tax and quarterly estimated tax calculators on this site for that.</p></details></div>
+      
+    </article>
+    <aside class="side">
+      
+<!-- ═══ UPSELL: "Pro invoice templates" → Gumroad. Link comes from GUMROAD_URL in assets/config.js (TODO). ═══ -->
+<div class="upsell" data-monetize="upsell" hidden>
+  <h3>Pro invoice templates</h3>
+  <p>A pack of polished, editable invoice, quote and receipt templates for Word, Google Docs and Excel/Sheets. Pay once, use forever.</p>
+  <a class="btn small" href="https://gumroad.com/l/TODO" rel="noopener" target="_blank">Get the template pack →</a>
+</div>
+      
+<!-- ═══ AFFILIATE RECOMMENDATIONS — placeholder entries live in assets/config.js (AFFILIATES, all TODO).
+     Hidden from visitors until at least one real affiliate link is filled in. ═══ -->
+<div class="side-card affiliates" data-monetize="affiliates" hidden>
+  <h3>Tools we recommend</h3>
+  <div class="aff-list"></div>
+  <p class="disclosure">Some of these are affiliate links: we may earn a commission at no extra cost to you.</p>
+</div>
+      <div class="side-card"><h3>More free tools</h3><ul><li><a href="../quarterly-estimated-tax-calculator/">Quarterly estimated tax calculator</a></li><li><a href="../free-invoice-generator/">Free invoice generator</a></li><li><a href="../late-fee-calculator/">Late fee &amp; interest calculator</a></li><li><a href="../self-employment-tax-calculator/">Self-employment tax calculator</a></li><li><a href="../profit-margin-markup-calculator/">Profit margin &amp; markup calculator</a></li></ul></div>
+      
+<!-- ═══ AD SLOT "freelance-hourly-rate-calculator-sidebar" — Google AdSense placeholder. No ad code yet.
+     Reserved box is hidden until ADSENSE_ENABLED + ADSENSE_CLIENT are set in assets/config.js. ═══ -->
+<div class="ad-slot tall" data-monetize="ad" data-slot="freelance-hourly-rate-calculator-sidebar" hidden>Advertisement</div>
+    </aside>
+  </div>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap cols">
+  <div>
+    <a class="brand" href="../"><span class="brand-mark">R</span>Ratewright</a>
+    <p class="disclaimer">Free tools that run in your browser. Results are estimates for planning only and are not tax, legal or financial advice. Nothing you type is sent to a server.</p>
+  </div>
+  <ul><li><a href="../freelance-hourly-rate-calculator/">Freelance hourly rate calculator</a></li><li><a href="../quarterly-estimated-tax-calculator/">Quarterly estimated tax calculator</a></li><li><a href="../free-invoice-generator/">Free invoice generator</a></li><li><a href="../late-fee-calculator/">Late fee & interest calculator</a></li><li><a href="../self-employment-tax-calculator/">Self-employment tax calculator</a></li><li><a href="../profit-margin-markup-calculator/">Profit margin & markup calculator</a></li>
+    <li><a href="../about/">About</a></li><li><a href="../privacy/">Privacy</a></li></ul>
+</div><div class="wrap"><p class="muted" style="margin-top:18px">© 2026 Ratewright</p></div></footer>
+<script src="../assets/config.js"></script>
+<script src="../assets/app.js"></script>
+
+<script src="../assets/tools/hourly.js"></script>
+</body>
+</html>

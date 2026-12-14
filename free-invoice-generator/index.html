@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Invoice Generator — Make a PDF Invoice in Your Browser</title>
+<meta name="description" content="Create a professional invoice and download it as a PDF for free. No sign-up, no watermark: add your logo, line items, tax and discount. Your data never leaves your browser.">
+<link rel="canonical" href="https://applewebai.github.io/ratewright/free-invoice-generator/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0f766e">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ratewright">
+<meta property="og:title" content="Free Invoice Generator — Make a PDF Invoice in Your Browser">
+<meta property="og:description" content="Create a professional invoice and download it as a PDF for free. No sign-up, no watermark: add your logo, line items, tax and discount. Your data never leaves your browser.">
+<meta property="og:url" content="https://applewebai.github.io/ratewright/free-invoice-generator/">
+<meta property="og:image" content="https://applewebai.github.io/ratewright/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<!-- ═══ ADSENSE HEAD SLOT — intentionally empty. Do not paste ad code here; use assets/config.js. ═══ -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free invoice generator","url":"https://applewebai.github.io/ratewright/free-invoice-generator/","description":"Create a professional invoice and download it as a PDF for free. No sign-up, no watermark: add your logo, line items, tax and discount. Your data never leaves your browser.","applicationCategory":"BusinessApplication","operatingSystem":"Any (runs in the browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Ratewright","url":"https://applewebai.github.io/ratewright/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this invoice generator really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can create and download as many invoices as you like with no account and no watermark."}},{"@type":"Question","name":"Do you store my invoice or client details?","acceptedAnswer":{"@type":"Answer","text":"No. Everything stays in your browser. The invoice is saved in your browser's local storage so you can come back to it, and the PDF is created on your own device."}},{"@type":"Question","name":"Can I add my logo to the invoice?","acceptedAnswer":{"@type":"Answer","text":"Yes. Upload a PNG, JPG, WebP or SVG logo and it will appear on both the preview and the PDF."}},{"@type":"Question","name":"What invoice number should I use?","acceptedAnswer":{"@type":"Answer","text":"Use any numbering that is unique and in sequence, such as INV-0001 followed by INV-0002. Don't reuse numbers, as that makes bookkeeping and tax records confusing."}},{"@type":"Question","name":"Can I add sales tax or a discount?","acceptedAnswer":{"@type":"Answer","text":"Yes. Enter a discount percentage and a tax percentage. The discount is applied first and tax is calculated on the discounted subtotal. Whether you need to charge sales tax depends on where you and your client are and what you sell."}},{"@type":"Question","name":"What payment terms should I put on an invoice?","acceptedAnswer":{"@type":"Answer","text":"Common terms are due on receipt, Net 15 or Net 30, meaning payment is due 15 or 30 days after the invoice date. State the due date clearly and list how the client can pay."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://applewebai.github.io/ratewright/"},{"@type":"ListItem","position":2,"name":"Free invoice generator","item":"https://applewebai.github.io/ratewright/free-invoice-generator/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="../"><span class="brand-mark">R</span>Ratewright</a>
+  <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Tools ▾</button>
+  <nav class="nav" id="nav" aria-label="Tools"><a href="../freelance-hourly-rate-calculator/">Hourly rate</a><a href="../quarterly-estimated-tax-calculator/">Quarterly tax</a><a href="../free-invoice-generator/" aria-current="page">Invoice generator</a><a href="../late-fee-calculator/">Late fees</a><a href="../self-employment-tax-calculator/">SE tax</a><a href="../profit-margin-markup-calculator/">Margin & markup</a></nav>
+</div></header>
+<main id="main">
+
+<div class="wrap">
+  <div class="page-head"><div class="crumbs"><a href="../">Home</a> › Free invoice generator</div><h1>Free invoice generator</h1><p class="lede">Fill in the form, check the live preview and download a clean PDF invoice. No account and no watermark. Your invoice is saved only in this browser.</p></div>
+  
+<div class="inv-layout">
+  <form class="panel" id="iv-form" onsubmit="return false">
+    <div class="row2">
+      <div class="field"><label for="iv-title">Document title</label><input type="text" id="iv-title" value="INVOICE"></div>
+      <div class="field"><label for="iv-number">Invoice number</label><input type="text" id="iv-number" value="INV-0001"></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label for="iv-date">Issue date</label><input type="date" id="iv-date"></div>
+      <div class="field"><label for="iv-due">Due date</label><input type="date" id="iv-due"></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label for="iv-from">From (you)</label><textarea id="iv-from" rows="4">Your Name or Studio
+123 Example Street
+City, ST 00000
+you@example.com</textarea></div>
+      <div class="field"><label for="iv-to">Bill to (client)</label><textarea id="iv-to" rows="4">Client Company Inc.
+Attn: Accounts Payable
+456 Client Avenue
+City, ST 00000</textarea></div>
+    </div>
+    <div class="label">Line items</div>
+    <table class="items"><thead><tr><th>Description</th><th>Qty</th><th>Rate</th><th style="text-align:right">Amount</th><th></th></tr></thead><tbody id="iv-items"></tbody></table>
+    <button type="button" class="btn ghost small" id="iv-add" style="margin-top:8px">+ Add line</button>
+    <div class="row3" style="margin-top:16px">
+      
+<div class="field"><label for="iv-discount">Discount</label>
+<div class="affix has-suf"><input type="number" inputmode="decimal" id="iv-discount" value="0" min="0" step="any" ><span class="suf">%</span></div></div>
+      
+<div class="field"><label for="iv-tax">Tax</label>
+<div class="affix has-suf"><input type="number" inputmode="decimal" id="iv-tax" value="0" min="0" step="any" ><span class="suf">%</span></div></div>
+      <div class="field"><label for="iv-currency">Currency</label><select id="iv-currency"><option>USD</option><option>CAD</option><option>EUR</option><option>GBP</option><option>AUD</option></select></div>
+    </div>
+    <div class="field"><label for="iv-notes">Notes / payment terms</label><textarea id="iv-notes" rows="3">Payment due within 30 days. Thank you for your business!
+Bank transfer: [account details]</textarea></div>
+    <div class="row3">
+      <div class="field"><label for="iv-logo">Logo (optional)</label><input type="file" id="iv-logo" accept="image/png,image/jpeg,image/webp,image/svg+xml"><button type="button" class="btn ghost small" id="iv-logo-clear" style="margin-top:6px">Remove logo</button></div>
+      <div class="field"><label for="iv-color">Accent color</label><div class="color-row"><input type="color" id="iv-color" value="#0f766e"></div></div>
+      <div class="field"><label for="iv-paper-size">Paper</label><select id="iv-paper-size"><option value="letter">Letter</option><option value="a4">A4</option></select></div>
+    </div>
+  </form>
+  <div class="results">
+    <div class="panel" style="padding:16px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <div><div class="big-label" style="margin:0">Total due</div><div style="font-size:26px;font-weight:750" id="iv-total-chip">—</div></div>
+        <div class="inv-actions" style="margin:0"><button type="button" class="btn" id="iv-pdf">Download PDF</button><button type="button" class="btn ghost" id="iv-reset">New invoice</button></div>
+      </div>
+    </div>
+    <div class="paper" id="iv-paper" style="margin-top:14px" aria-label="Invoice preview"></div>
+    <p class="muted">Saved automatically in this browser only. Nothing is uploaded.</p>
+  </div>
+</div>
+  
+<!-- ═══ AD SLOT "free-invoice-generator-below-tool" — Google AdSense placeholder. No ad code yet.
+     Reserved box is hidden until ADSENSE_ENABLED + ADSENSE_CLIENT are set in assets/config.js. ═══ -->
+<div class="ad-slot" data-monetize="ad" data-slot="free-invoice-generator-below-tool" hidden>Advertisement</div>
+  <div class="article">
+    <article class="prose">
+      
+<h2>How to make an invoice with this generator</h2>
+<ol>
+<li>Enter your details and your client's details. Include a way to pay you: bank details, a payment link or a mailing address.</li>
+<li>Give the invoice a unique number. A simple sequence such as INV-0001, INV-0002 makes bookkeeping and client follow-ups easier.</li>
+<li>Add one line per product or service with a clear description, quantity and rate. Amounts and totals update as you type.</li>
+<li>Add a discount or sales tax percentage if they apply, choose a currency, and add your logo and accent color.</li>
+<li>Click <strong>Download PDF</strong> and send the file to your client.</li>
+</ol>
+<h2>What a professional invoice should include</h2>
+<ul>
+<li>The word "Invoice" and a unique invoice number</li>
+<li>Issue date and payment due date</li>
+<li>Your business name and contact details, and your client's</li>
+<li>An itemised list of work with quantities, rates and amounts</li>
+<li>Subtotal, any discount or tax, and the total due</li>
+<li>Payment terms and accepted payment methods</li>
+</ul>
+<h2>Your data stays private</h2>
+<p>The invoice is built entirely in your browser. Nothing you type is sent to a server: it is stored in your browser's local storage so you can come back to it, and the PDF is generated on your own device. Clicking "New invoice" clears it.</p>
+<h2>Getting paid on time</h2>
+<p>Clear due dates and payment terms are the simplest way to cut late payments. If a client does pay late, the <a href="../late-fee-calculator/">late fee and interest calculator</a> works out what you can charge under the terms in your contract.</p>
+      
+<!-- ═══ AD SLOT "free-invoice-generator-in-article" — Google AdSense placeholder. No ad code yet.
+     Reserved box is hidden until ADSENSE_ENABLED + ADSENSE_CLIENT are set in assets/config.js. ═══ -->
+<div class="ad-slot" data-monetize="ad" data-slot="free-invoice-generator-in-article" hidden>Advertisement</div>
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq"><details><summary>Is this invoice generator really free?</summary><p>Yes. You can create and download as many invoices as you like with no account and no watermark.</p></details><details><summary>Do you store my invoice or client details?</summary><p>No. Everything stays in your browser. The invoice is saved in your browser's local storage so you can come back to it, and the PDF is created on your own device.</p></details><details><summary>Can I add my logo to the invoice?</summary><p>Yes. Upload a PNG, JPG, WebP or SVG logo and it will appear on both the preview and the PDF.</p></details><details><summary>What invoice number should I use?</summary><p>Use any numbering that is unique and in sequence, such as INV-0001 followed by INV-0002. Don't reuse numbers, as that makes bookkeeping and tax records confusing.</p></details><details><summary>Can I add sales tax or a discount?</summary><p>Yes. Enter a discount percentage and a tax percentage. The discount is applied first and tax is calculated on the discounted subtotal. Whether you need to charge sales tax depends on where you and your client are and what you sell.</p></details><details><summary>What payment terms should I put on an invoice?</summary><p>Common terms are due on receipt, Net 15 or Net 30, meaning payment is due 15 or 30 days after the invoice date. State the due date clearly and list how the client can pay.</p></details></div>
+      
+    </article>
+    <aside class="side">
+      
+<!-- ═══ UPSELL: "Pro invoice templates" → Gumroad. Link comes from GUMROAD_URL in assets/config.js (TODO). ═══ -->
+<div class="upsell" data-monetize="upsell" hidden>
+  <h3>Pro invoice templates</h3>
+  <p>A pack of polished, editable invoice, quote and receipt templates for Word, Google Docs and Excel/Sheets. Pay once, use forever.</p>
+  <a class="btn small" href="https://gumroad.com/l/TODO" rel="noopener" target="_blank">Get the template pack →</a>
+</div>
+      
+<!-- ═══ AFFILIATE RECOMMENDATIONS — placeholder entries live in assets/config.js (AFFILIATES, all TODO).
+     Hidden from visitors until at least one real affiliate link is filled in. ═══ -->
+<div class="side-card affiliates" data-monetize="affiliates" hidden>
+  <h3>Tools we recommend</h3>
+  <div class="aff-list"></div>
+  <p class="disclosure">Some of these are affiliate links: we may earn a commission at no extra cost to you.</p>
+</div>
+      <div class="side-card"><h3>More free tools</h3><ul><li><a href="../freelance-hourly-rate-calculator/">Freelance hourly rate calculator</a></li><li><a href="../quarterly-estimated-tax-calculator/">Quarterly estimated tax calculator</a></li><li><a href="../late-fee-calculator/">Late fee &amp; interest calculator</a></li><li><a href="../self-employment-tax-calculator/">Self-employment tax calculator</a></li><li><a href="../profit-margin-markup-calculator/">Profit margin &amp; markup calculator</a></li></ul></div>
+      
+<!-- ═══ AD SLOT "free-invoice-generator-sidebar" — Google AdSense placeholder. No ad code yet.
+     Reserved box is hidden until ADSENSE_ENABLED + ADSENSE_CLIENT are set in assets/config.js. ═══ -->
+<div class="ad-slot tall" data-monetize="ad" data-slot="free-invoice-generator-sidebar" hidden>Advertisement</div>
+    </aside>
+  </div>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap cols">
+  <div>
+    <a class="brand" href="../"><span class="brand-mark">R</span>Ratewright</a>
+    <p class="disclaimer">Free tools that run in your browser. Results are estimates for planning only and are not tax, legal or financial advice. Nothing you type is sent to a server.</p>
+  </div>
+  <ul><li><a href="../freelance-hourly-rate-calculator/">Freelance hourly rate calculator</a></li><li><a href="../quarterly-estimated-tax-calculator/">Quarterly estimated tax calculator</a></li><li><a href="../free-invoice-generator/">Free invoice generator</a></li><li><a href="../late-fee-calculator/">Late fee & interest calculator</a></li><li><a href="../self-employment-tax-calculator/">Self-employment tax calculator</a></li><li><a href="../profit-margin-markup-calculator/">Profit margin & markup calculator</a></li>
+    <li><a href="../about/">About</a></li><li><a href="../privacy/">Privacy</a></li></ul>
+</div><div class="wrap"><p class="muted" style="margin-top:18px">© 2026 Ratewright</p></div></footer>
+<script src="../assets/config.js"></script>
+<script src="../assets/app.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" integrity="sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="../assets/tools/invoice.js"></script>
+</body>
+</html>

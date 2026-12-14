@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://applewebai.github.io/ratewright/sitemap.xml
